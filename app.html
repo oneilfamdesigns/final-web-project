@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Connection Quiz</title>
+
+<style>
+body {
+    background: #F8F5EF;
+    font-family: Arial, sans-serif;
+    color: #34463D;
+    text-align: center;
+    margin: 0;
+}
+
+nav {
+    background: #34463D;
+    padding: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+}
+
+.quiz {
+    background: white;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #dddddd;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    background: #A8B5A2;
+    color: #24352C;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #879D80;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+#feedback {
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+#progress {
+    color: #52664E;
+}
+
+#next {
+    background: #34463D;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="scratch.html">Family Tips</a>
+</nav>
+
+<h1>Family Connection Quiz</h1>
+<p>Discover ways to build healthier family relationships.</p>
+
+<div class="quiz">
+    <p id="progress"></p>
+    <h2 id="question"></h2>
+    <div id="answers"></div>
+    <p id="feedback" aria-live="polite"></p>
+    <button id="next" onclick="nextQuestion()" hidden>
+        Next Question
+    </button>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "Your child is crying because their toy broke. What should you do?",
+        answers: [
+            "Tell them to stop crying.",
+            "Acknowledge their feelings and comfort them.",
+            "Ignore them."
+        ],
+        correct: 1,
+        explanation: "Validating emotions helps children feel understood and supported."
+    },
+    {
+        question: "Your spouse comes home stressed. How can you help?",
+        answers: [
+            "Listen and ask how you can support them.",
+            "Tell them everyone has problems.",
+            "Immediately criticize their attitude."
+        ],
+        correct: 0,
+        explanation: "Listening and showing empathy can strengthen emotional connection."
+    },
+    {
+        question: "How can families build stronger connections?",
+        answers: [
+            "Avoid all disagreements.",
+            "Buy more expensive gifts.",
+            "Spend intentional quality time together."
+        ],
+        correct: 2,
+        explanation: "Consistent quality time creates opportunities for connection."
+    },
+    {
+        question: "You lose your patience with your child. What should you do afterward?",
+        answers: [
+            "Pretend nothing happened.",
+            "Apologize and reconnect.",
+            "Blame your child."
+        ],
+        correct: 1,
+        explanation: "Repairing relationships teaches accountability and healthy communication."
+    },
+    {
+        question: "What is a healthy way to handle family disagreements?",
+        answers: [
+            "Listen respectfully and work toward a solution.",
+            "Try to win every argument.",
+            "Never discuss difficult topics."
+        ],
+        correct: 0,
+        explanation: "Respectful communication helps families work through conflict together."
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+    document.getElementById("progress").textContent =
+        "Question " + (current + 1) + " of " + questions.length;
+
+    document.getElementById("question").textContent =
+        questions[current].question;
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("next").hidden = true;
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    questions[current].answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.onclick = () => checkAnswer(index);
+        answers.appendChild(button);
+    });
+}
+
+function checkAnswer(index) {
+    const q = questions[current];
+
+    if (index === q.correct) {
+        score++;
+        document.getElementById("feedback").textContent =
+            "Correct! " + q.explanation;
+    } else {
+        document.getElementById("feedback").textContent =
+            "Good learning opportunity! " + q.explanation;
+    }
+
+    const buttons = document.querySelectorAll("#answers button");
+
+    buttons.forEach((button, i) => {
+        button.disabled = true;
+
+        if (i === q.correct) {
+            button.style.background = "#B7D7A8";
+        } else if (i === index) {
+            button.style.background = "#E8B4B4";
+        }
+    });
+
+    document.getElementById("next").hidden = false;
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("progress").textContent =
+            "Quiz Complete!";
+
+        document.getElementById("question").textContent =
+            "Your Score: " + score + " / " + questions.length;
+
+        document.getElementById("answers").innerHTML =
+            '<button onclick="location.reload()">Try Again</button>';
+
+        document.getElementById("feedback").textContent =
+            "Strong families are built through small, intentional choices every day.";
+
+        document.getElementById("next").hidden = true;
+    }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
